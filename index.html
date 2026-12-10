@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Русские нейросети — Обзор отечественных ИИ-моделей</title>
+<meta name="description" content="Одностраничный сайт про российские нейросети: GigaChat, YandexGPT, Kandinsky, T-Bank Kandala и другие отечественные ИИ-модели.">
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#111a33;
+    --card:#151f3d;
+    --accent:#ff4d4d;
+    --accent2:#4da3ff;
+    --text:#e8ecf7;
+    --muted:#9aa6c2;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,16,32,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.2rem}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:24px;font-size:.95rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+
+  /* Hero */
+  .hero{
+    padding:90px 0 70px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,77,77,.18), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(77,163,255,.18), transparent 45%),
+      var(--bg);
+    text-align:center;
+  }
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin-bottom:20px}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{max-width:680px;margin:0 auto 32px;color:var(--muted);font-size:1.1rem}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:999px;
+    font-weight:600;transition:.2s;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#ff7a4d);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(255,77,77,.35)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.2);margin-left:12px}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:60px}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:24px}
+  .stat b{display:block;font-size:1.8rem;color:var(--accent2)}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* Sections */
+  section{padding:70px 0}
+  .section-title{text-align:center;margin-bottom:14px;font-size:2rem}
+  .section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 44px}
+
+  /* Cards grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:var(--radius);
+    padding:26px;
+    transition:.25s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(77,163,255,.4)}
+  .card .icon{font-size:2rem;margin-bottom:14px}
+  .card h3{margin-bottom:6px;font-size:1.25rem}
+  .card .company{color:var(--accent2);font-size:.85rem;margin-bottom:12px;display:block}
+  .card p{color:var(--muted);font-size:.95rem}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.75rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+
+  /* Timeline */
+  .timeline{position:relative;max-width:760px;margin:0 auto}
+  .timeline::before{
+    content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;
+    background:linear-gradient(var(--accent),var(--accent2));
+  }
+  .tl-item{position:relative;padding:0 0 34px 56px}
+  .tl-item::before{
+    content:"";position:absolute;left:9px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .tl-year{font-weight:800;color:var(--accent);font-size:1.1rem}
+  .tl-item p{color:var(--muted)}
+
+  /* Comparison table */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid rgba(255,255,255,.08)}
+  table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px}
+  th,td{padding:14px 16px;text-align:left;font-size:.92rem}
+  th{background:rgba(255,255,255,.05);color:var(--text)}
+  td{color:var(--muted);border-top:1px solid rgba(255,255,255,.05)}
+  td:first-child{color:var(--text);font-weight:600}
+
+  /* FAQ */
+  details{
+    background:var(--card);border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;padding:18px 22px;margin-bottom:12px;cursor:pointer;
+  }
+  details summary{font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::after{content:"+";font-size:1.4rem;color:var(--accent)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--muted)}
+
+  /* CTA */
+  .cta{
+    text-align:center;
+    background:linear-gradient(120deg,rgba(255,77,77,.15),rgba(77,163,255,.15));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;padding:56px 24px;
+  }
+  .cta h2{font-size:1.8rem;margin-bottom:12px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,.06);
+    padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;
+  }
+
+  @media (max-width:640px){
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#top">Russian<span>AI</span>.ру</a>
+      <div class="nav-links">
+        <a href="#models">Модели</a>
+        <a href="#history">История</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <h1>Русские нейросети:<br><span class="grad">отечественный искусственный интеллект</span></h1>
+    <p>Обзор российских генеративных моделей — от текстовых ассистентов GigaChat и YandexGPT до генератора изображений Kandinsky. Что умеют, чем отличаются и где попробовать.</p>
+    <a class="btn btn-primary" href="#models">Смотреть модели</a>
+    <a class="btn btn-ghost" href="#compare">Сравнить</a>
+
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>крупных Russian LLM в реестре Минцифры</span></div>
+      <div class="stat"><b>100B+</b><span>параметров у флагманских моделей (GigaChat Max)</span></div>
+      <div class="stat"><b>№1</b><span>Kandinsky — один из самых скачиваемых русскоязычных image-генераторов</span></div>
+      <div class="stat"><b>2023</b><span>год массового запуска отечественных генеративных ИИ</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="container">
+    <h2 class="section-title">Главные российские нейросети</h2>
+    <p class="section-sub">Ключевые отечественные модели, доступные пользователям и бизнесу.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>GigaChat</h3>
+        <span class="company">Сбер</span>
+        <p>Мультимодальная LLM для понимания и генерации текста, работы с кодом и изображениями. Интегрирована в экосистему Сбера, доступна через API и корпоративные решения GigaChat Enterprise.</p>
+        <div class="tags"><span class="tag">текст</span><span class="tag">код</span><span class="tag">API</span><span class="tag">бизнес</span></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔎</div>
+        <h3>YandexGPT / Алиса AI</h3>
+        <span class="company">Яндекс</span>
+        <p>Языковая модель Яндекса, встроенная в Поисковик, Браузер, Станции и офисные сервисы. Отвечает на вопросы, суммаризирует тексты и пишет вместе с пользователем; работает в том числе офлайн-версии малых размеров.</p>
+        <div class="tags"><span class="tag">поиск</span><span class="tag">голосовой помощник</span><span class="tag">офлайн</span></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Kandinsky</h3>
+        <span class="company">Sber AI Lab / Fusion Brain</span>
+        <p>Семейство открытых диффузионных моделей для генерации изображений и видео по описанию. Версии 2.2, 3.x обучены на больших датасетах и распространяются бесплатно — одна из самых популярных Russian image-моделей в мире.</p>
+        <div class="tags"><span class="tag">изображения</span><span class="tag">видео</span><span class="tag">open source</span></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏦</div>
+        <h3>Kandala / T-Bank AI</h3>
+        <span class="company">Т-Банк (Точка)</span>
+        <p>Банковская LLM для внутренних задач и клиентов: поддержка клиентов, анализ документов, генерация текстов. Активно развивается как собственная языковая модель финтеха.</p>
+        <div class="tags"><span class="tag">финтех</span><span class="tag">поддержка</span><span class="tag">LLM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>ruGPT-3</h3>
+        <span class="company">Sber AI (стартовая версия)</span>
+        <p>Одна из первых больших русскоязычных генеративных моделей (12 млрд параметров), представленная в 2022 году. Стала основой для развития линейки GigaChat и показала потенциал RuLLM.</p>
+        <div class="tags"><span class="tag">история</span><span class="tag">NLP</span></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🗣️</div>
+        <h3>PromoPTECH & VTub</h3>
+        <span class="company">Промсвязьбанк / другие</span>
+        <p>Нишевые корпоративные Russian LLM: генерация маркетинговых текстов, голосовые роботы и аватары для бизнеса. Вместе с моделями VK и МТС формируют многополярную среду отечественного ИИ.</p>
+        <div class="tags"><span class="tag">маркетинг</span><span class="tag">аватары</span><span class="tag">голос</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="history" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title">История развития</h2>
+    <p class="section-sub">Ключевые вехи российских генеративных нейросетей.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2020 — YaLM</div>
+        <p>Яндекс представляет большую языковую модель YaLM (100+ млрд параметров) — одну из крупнейших в мире на тот момент.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021 — Kandinsky 1.0</div>
+        <p>Sber AI Lab выпускает открытый генератор изображений на основе мультимодальной архитектуры.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022 — ruGPT-3 и Kandinsky 2.1</div>
+        <p>Сбер анонсирует 12-миллиардную русскую генеративную модель; Kandinsky становится вирусным в Hugging Face.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023 — эра Russian LLM</div>
+        <p>Запуски YandexGPT, GigaChat, MTS Marko и других; создание отраслевого консорциума «Открытая наука и ИИ» (Open AI Foundation).</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024–2026 — зрелость</div>
+        <p>GigaChat Max, мультимодальные версии, Kandinsky Video, открытые веса моделей и государственная поддержка отрасли ИИ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="container">
+    <h2 class="section-title">Сравнение моделей</h2>
+    <p class="section-sub">Основные характеристики популярных русских нейросетей.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Модель</th><th>Разработчик</th><th>Тип</th><th>Доступ</th><th>Открытость</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GigaChat</td><td>Сбер</td><td>LLM, мультимодальная</td><td>gigachat.ru, API</td><td>Частично (Enterprise/API)</td></tr>
+          <tr><td>YandexGPT</td><td>Яндекс</td><td>LLM</td><td>Поиск, Браузер, Cloud API</td><td>Нет (есть open-версии YaLM)</td></tr>
+          <tr><td>Kandinsky 3.x</td><td>Fusion Brain</td><td>Генерация изображений/видео</td><td>Шэдеви, Hugging Face</td><td>Да (открытые веса)</td></tr>
+          <tr><td>Kandala</td><td>Т-Банк</td><td>LLM</td><td>Внутренние продукты, API</td><td>Нет</td></tr>
+          <tr><td>Marko</td><td>МТС</td><td>LLM</td><td>Сервисы МТС</td><td>Нет</td></tr>
+          <tr><td>ruGPT-3</td><td>Sber AI Lab</td><td>LLM</td><td>Исследование</td><td>Частично (статьи, демо)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="container" style="max-width:760px">
+    <h2 class="section-title">Частые вопросы</h2>
+    <p class="section-sub">Коротко о главном про российские нейросети.</p>
+
+    <details>
+      <summary>Чем русские нейросети отличаются от зарубежных?</summary>
+      <p>Они лучше обучены на русскоязычных данных, учитывают местный культурный контекст, размещаются на инфраструктуре в РФ и соответствуют российскому законодательству (в т.ч. реестру отечественного ПО), что критично для госсектора и банков.</p>
+    </details>
+    <details>
+      <summary>Какие из них бесплатны?</summary>
+      <p>Kandinsky доступен бесплатно с открытыми весами; базовые версии GigaChat и YandexGPT можно попробовать без оплаты через потребительские сервисы (с ограничениями по лимитам).</p>
+    </details>
+    <details>
+      <summary>Есть ли русские модели в реестре Минцифры?</summary>
+      <p>Да, десятки отечественных LLM внесены в реестр российского ПО, включая GigaChat, YandexGPT и модели VK — это открывает им путь в госкомпании и регуляторно-чувствительные отрасли.</p>
+    </details>
+    <details>
+      <summary>Насколько они конкурентны?</summary>
+      <p>По русскоязычным бенчмаркам (RU-Bench, MERA и др.) флагманы вроде GigaChat Max и YandexGPT сопоставимы с ведущими мировыми моделями на задачах понимания русского языка, хотя по английским и мультиязычным тестам разрыв сохраняется.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Попробуйте отечественный ИИ уже сегодня</h2>
+      <p>GigaChat, Яндекс, Kandinsky и другие сервисы доступны прямо в браузере — без установки.</p>
+      <a class="btn btn-primary" href="https://gigachat.ru" target="_blank" rel="noopener">Открыть GigaChat</a>
+      <a class="btn btn-ghost" href="https://ru.wiki.yandex.com/yandexgpt/" target="_blank" rel="noopener">О YandexGPT</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 RussianAI.ру — информационный сайт о российских нейросетях. Не является официальный ресурсом упомянутых компаний.
+  </div>
+</footer>
+
+</body>
+</html>
